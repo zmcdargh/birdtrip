@@ -28,12 +28,15 @@ from .taxonomy import Taxonomy
 from .lifelist import parse_life_list
 from . import service
 from . import ask as ask_mod
+from .equivalent import EquivalentHost
 import collections
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
 app = FastAPI(title="birdtrip", version="0.1.0",
               description="Plan birding trips from eBird data to maximize expected lifers.")
+app.add_middleware(EquivalentHost, directory=ROOT / "frontend-equivalent",
+                   hostname="equivalent.zachmcd.nyc")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("birdtrip")

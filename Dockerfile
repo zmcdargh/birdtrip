@@ -15,6 +15,7 @@ COPY birdtrip ./birdtrip
 RUN pip install --no-cache-dir -e ".[api]"
 
 COPY frontend ./frontend
+COPY frontend-equivalent ./frontend-equivalent
 # small published taxonomy (safe to ship)
 COPY data/taxonomy ./data/taxonomy
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
