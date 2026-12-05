@@ -21,6 +21,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request, UploadFile, File, HTTPException
 from fastapi.responses import FileResponse
+from starlette.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .store import Store
@@ -300,3 +301,8 @@ def targets(req: TargetsReq):
 @app.get("/")
 def index():
     return FileResponse(FRONTEND / "index.html")
+
+
+# Also support the established hostname while new-subdomain DNS caches expire.
+app.mount("/equivalent", StaticFiles(directory=ROOT / "frontend-equivalent", html=True),
+          name="equivalent")

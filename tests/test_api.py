@@ -243,3 +243,15 @@ def test_ask_configure_parsing():
     # plan_trip with no resolvable place falls back to best_trips (no geocode call needed)
     cfg2 = ask.configure("x", Taxonomy(), llm=lambda q: {"mode": "plan_trip"})
     assert cfg2["mode"] == "best_trips"
+
+
+def test_equivalent_path_and_relative_assets(client):
+    r = client.get('/equivalent?mode=im&time=36000', follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers['location'].endswith('/equivalent/?mode=im&time=36000')
+    r = client.get('/equivalent/')
+    assert r.status_code == 200 and 'Race time converter' in r.text
+    for asset in ['app.js', 'model.js', 'data.js', 'style.css']:
+        assert client.get('/equivalent/' + asset).status_code == 200
+    assert client.get('/equivalent/missing.js').status_code == 404
+    assert 'birdtrip' in client.get('/').text.lower()
