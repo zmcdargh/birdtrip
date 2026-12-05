@@ -1,5 +1,6 @@
 'use strict';
 window.RaceModel=Object.freeze({
+ calibrationWarning(a,b,flags=[]){if(!a||!b||a.mode!==b.mode)return null;const f=flags.find(x=>x.source===a.id&&x.target===b.id||x.source===b.id&&x.target===a.id);return f?{...f,biasPercent:f.source===a.id?f.biasPercent:100*(1/(1+f.biasPercent/100)-1)}:null;},
  equivalentTime(a,b,t){if(!a||!b||a.mode!==b.mode||!Number.isFinite(t)||t<=0)return NaN;return a.mode!=='nyrr'?t*b.factor/a.factor:Math.exp(b.intercept+b.slope*(Math.log(t)-a.intercept)/a.slope);},
  pace(t,km,unit){return t/(unit==='mi'?km/1.609344:km);},
  defaults(mode){if(mode==='im')return {mode,from:'im-florida',to:'im-lake-placid',time:36000,unit:'mi',all:true};if(mode==='703')return {mode,from:'im703-musselman',to:'im703-eagleman',time:18000,unit:'mi',all:true};return mode==='nyrr'?{mode,from:'bronx-10m',to:'nyc-half-2025',time:4200,unit:'mi',all:true}:{mode:'marathon',from:'Rotterdam',to:'Chicago',time:10800,unit:'mi',all:false};},
